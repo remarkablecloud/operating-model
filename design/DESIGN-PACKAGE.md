@@ -14,7 +14,7 @@ Who, what they do today instead, why they switch, what they pay.
 Competitors and alternatives, each with what they do well and badly and what users complain about (sources and dates). The positioning: where this project leads rather than follows.
 
 ## 4. The first release
-The features (the smallest version that reaches the goal), each with its acceptance in one sentence. What is left out and why. What comes after, in order.
+The features (the smallest version that reaches the goal), each with its acceptance in one sentence and how it will be checked: what is run or looked at, and the result that proves it. "It works" is not a check. What is left out and why. What comes after, in order.
 
 ## 5. The look
 Mockups (files in `mockups/`): landing, first screen after sign-up, the main working screens, settings, billing. The visual style and the tone of the copy; the languages.

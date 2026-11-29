@@ -38,7 +38,9 @@ The **founder** sets the goal and the priorities, answers decisions, and does th
 
 **Decisions in four parts.** When the founder must decide, the question arrives with the information, each option's pros and cons, a recommendation with its reason, and a card on the board. Answering is choosing an option, so twenty decisions fit in an hour. Every decision, whoever took it, is logged with who and why, so it can be revisited when its facts change.
 
-**Briefs in, close-outs out.** A Coder starts from a brief that passes a checklist and ends with a close-out in a fixed shape: what was actually exercised, hours against the estimate, tests by exit code, and what it learned.
+**Briefs in, close-outs out.** A Coder starts from a brief that passes a checklist and ends with a close-out in a fixed shape: what was actually exercised, with evidence, hours against the estimate, tests by exit code, and what it learned.
+
+**Check the outcome, not the report.** The Architect writes each item's acceptance check before any code, and runs it itself: on a clean checkout before the merge, and in production after the release. A Coder can't redefine "done" to fit what it built, and a bug that slips through anyway is traced back to the check that missed it.
 
 **Memory that outlives the agent.** What a Coder learned the hard way goes into `docs/memory/` through its pull request, reviewed like code. The next Coder reads it before starting.
 
@@ -86,7 +88,7 @@ The **founder** sets the goal and the priorities, answers decisions, and does th
 
 ## Where it stands
 
-Version 1.1.0. The rules and templates come from daily use on our own products. The planner, the Gantt and the Coder guard are covered by the tests in `tools/tests/`. The tools that talk to GitHub (`board-setup.sh`, `tick-state.sh`, `status.sh`, `fetch_cards.py`) have been rewritten to be project-neutral and should be watched on a first run. `tools/README.md` says exactly what is tested.
+Version 1.2.0. The rules and templates come from daily use on our own products. The planner, the Gantt and the Coder guard are covered by the tests in `tools/tests/`. The tools that talk to GitHub (`board-setup.sh`, `tick-state.sh`, `status.sh`, `fetch_cards.py`) have been rewritten to be project-neutral and should be watched on a first run. `tools/README.md` says exactly what is tested.
 
 ## Versions and upgrades
 

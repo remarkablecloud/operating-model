@@ -1,6 +1,6 @@
 # Lessons: why each rule exists
 
-Every rule in `OPERATING-MODEL.md` came from something that went wrong, or nearly did, in a real project run this way. A rule kept without its reason gets dropped the first time it is inconvenient; this page keeps the reasons. When a project's retro changes a rule here, it adds the reason.
+Every rule in `OPERATING-MODEL.md` came from something that went wrong, or nearly did, in a real project run this way, or, where the lesson says so, from an outside suggestion backed by a near miss of our own. A rule kept without its reason gets dropped the first time it is inconvenient; this page keeps the reasons. When a project's retro changes a rule here, it adds the reason.
 
 ## Decisions
 
@@ -24,6 +24,7 @@ Every rule in `OPERATING-MODEL.md` came from something that went wrong, or nearl
 - **Refusals are reported, never worked around.** A step quietly skipped after a refusal cost a report its production data.
 - **Never end a turn while waiting.** A Coder ended its turn while a background command was still running; nothing woke it, and the card sat In progress until a heartbeat found it.
 - **Briefs are written ahead.** Coder slots sat idle while the architect wrote the next brief.
+- **The one who checks the outcome is not the one who built it.** The review read the Coder's account of its work, and the tests that passed were the Coder's own, so a wrong idea of the feature could give wrong code, matching tests and a passing review. We had a near miss of the same kind: a check run on a drifted development environment tested less than it claimed (see Guardrails). The rule came from a reader of the public template, in 1.2.0, before an incident of its own: the architect writes the acceptance checks before the code and runs them itself, before merge and in production after the train, and every escape is traced at the retro.
 - **Read the clock, never guess the time in a comment.** Guessed timestamps on issues had to be corrected by hand.
 
 ## Scale and parallelism

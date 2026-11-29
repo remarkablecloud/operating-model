@@ -14,7 +14,7 @@ Set Estimate on every new or changed card. Then `python3 tools/fetch_cards.py &&
 
 - **What I did since the last report:** merges, deploys, decisions taken (with D numbers, and for my own, one line each so the founder can reverse them), each with its card.
 - **Where we stand:** Coders running and their cards; the Needs Attention cards, oldest first; production status; what development lacks compared with production; spend against the ceilings; model cost per Coder session; CI minutes against the allowance; anything that broke.
-- **How far the goal is:** the current milestone's cards done out of the total, its blockers, the hours left at the Estimate fields; estimate against actual so far; the measures (pull requests sent back, refusals, Coders stuck twice).
+- **How far the goal is:** the current milestone's cards done out of the total, its blockers, the hours left at the Estimate fields; estimate against actual so far; the measures (escapes, pull requests sent back, refusals, Coders stuck twice).
 - **The plan for the day:** what starts, what ships on each train, what waits on the founder.
 
 Numbers are read, not remembered: from the board, the CI, the billing pages, the clock.

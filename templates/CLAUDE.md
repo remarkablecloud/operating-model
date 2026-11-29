@@ -66,6 +66,7 @@ Inputs, not questions. Changed only with the founder's authorization, proposed f
 
 - You have one card and its brief (the card's body). Read the brief, the files it names and the memory entries it names. If the brief is unclear or contradicts this file, ask on the card before coding.
 - Work only in your own worktree, on a branch off current main. Stay out of the files the brief gives to other Coders.
+- The acceptance checks in your brief are the architect's. Make them pass; never change them or the tests they rely on. If one looks wrong, ask on the card.
 - Run the test suites and lint before every push. Integration suites, development deploys and load tests only on the architect's go.
 - CI: with a merge queue (the Values table says), push once and open the pull request with the template filled; the queue tests the merge. Without one, merge main first, then push once.
 - Commit your own "as built" rows in `docs/DECISIONS.md` and `docs/FOR_NOW.md`, and your memory rows in `docs/memory/`, in the same pull request. Pending decisions are the architect's.

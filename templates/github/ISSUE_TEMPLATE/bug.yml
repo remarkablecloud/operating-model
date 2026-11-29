@@ -31,6 +31,11 @@ body:
     attributes:
       label: How to see it again
       description: The steps, a request or call id, and the time in UTC.
+  - type: input
+    id: shipped-by
+    attributes:
+      label: Shipped by
+      description: "The card whose merge brought this in, if known (the architect fills it when tracing). An escape: it passed review."
   - type: dropdown
     id: impact
     attributes:

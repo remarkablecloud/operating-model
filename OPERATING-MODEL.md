@@ -40,13 +40,14 @@ GitHub Issues on one Project board (`tools/board-setup.sh` creates it), for code
 2. **Models:** the architect chooses the model and effort per card, a lower model where it serves (docs, copy, small fixes, reports), the strongest where risk asks for it (money, security, migrations, core logic, design documents).
 3. **Coders in parallel**, up to MAX_CODERS, on cards whose files do not overlap, never two on the same shared data file at once, after a disk and memory check; integration suites only as the project's test isolation allows, on the architect's go.
 4. **CI once per change, on the main it lands on.** Where the repository has a merge queue (MERGE_QUEUE): the pull request runs the fast checks, the queue runs the full suites on the merge itself, and nobody merges main into a branch by hand. Without a queue: branch off current main, merge main before the last push, one CI run on the pull request, and a merge needs the head to contain current main. Either way the rows are already in the pull request, and a docs-only change runs no CI.
-5. **The close-out** (skill `close-out`) is a comment on the card in a fixed shape, ending with what the Coder learned.
-6. **Spend:** Coders spend only through development keys, within SPEND_PER_CARD per card and SPEND_PER_MONTH per 30 days; production keys never reach a Coder; a card that cannot finish before the founder's model quota reset (QUOTA_RESET) is not started.
-7. **Refusals:** a permission refusal stops that step; it is reported at once on the card and in the chat (what was refused, the exact command, what it blocks), never worked around, and the rest of the work goes on. A close-out that skipped something because of a refusal says so first.
-8. **"For now":** any choice described as "for now", "until" or "at this volume" gets a row in `docs/FOR_NOW.md`: what and why, the signal with a number that says it is time to change, what watches for it, what replaces it.
-9. **Comment headers:** every comment an agent posts opens with its header ("Architect: ", "Coder #<card>: ", "Morning report, <date>").
-10. **The clock:** times in comments and reports are read from the system clock, never guessed, and shown in FOUNDER_TIMEZONE.
-11. **Never end a turn while waiting.** An agent that started a background command (a suite, a build, a development deploy) waits for it before ending its turn. An ended turn has nothing to wake it, and its card sits In progress until a heartbeat notices.
+5. **The close-out** (skill `close-out`) is a comment on the card in a fixed shape, ending with what the Coder learned. What the Coder says it exercised carries evidence the architect can run again or look at.
+6. **The outcome is checked by someone who did not build it.** The architect writes each item's acceptance check in the brief before any code, from the card's acceptance and the design; the Coder makes it pass and never changes it. At review the architect runs the checks itself on a clean checkout of the pull request, and checks that need production run after the train. A passing review on a wrong result is the failure that costs most, because nobody looks again.
+7. **Spend:** Coders spend only through development keys, within SPEND_PER_CARD per card and SPEND_PER_MONTH per 30 days; production keys never reach a Coder; a card that cannot finish before the founder's model quota reset (QUOTA_RESET) is not started.
+8. **Refusals:** a permission refusal stops that step; it is reported at once on the card and in the chat (what was refused, the exact command, what it blocks), never worked around, and the rest of the work goes on. A close-out that skipped something because of a refusal says so first.
+9. **"For now":** any choice described as "for now", "until" or "at this volume" gets a row in `docs/FOR_NOW.md`: what and why, the signal with a number that says it is time to change, what watches for it, what replaces it.
+10. **Comment headers:** every comment an agent posts opens with its header ("Architect: ", "Coder #<card>: ", "Morning report, <date>").
+11. **The clock:** times in comments and reports are read from the system clock, never guessed, and shown in FOUNDER_TIMEZONE.
+12. **Never end a turn while waiting.** An agent that started a background command (a suite, a build, a development deploy) waits for it before ending its turn. An ended turn has nothing to wake it, and its card sits In progress until a heartbeat notices.
 
 ## Memory
 
@@ -61,7 +62,7 @@ What the project has learned the hard way lives in `docs/memory/`, plain markdow
 
 ## Releases and production
 
-The architect merges after its own review (skill `review-merge`) when CI is green and the close-out is complete: into the merge queue where there is one, otherwise by a squash merge on a head containing current main. It deploys on a **release train** (skill `release-train`; windows TRAIN_WINDOWS), one release per window carrying every merge since the last, with the quick checks after; out of window only for a Bug the founder marked Urgent. **Founder-gated releases** are asked first as pending decisions: the project's FOUNDER_GATED_LIST, always including a price or plan change, a mail to customers, customer-facing legal or promising text, and migrations on tables that hold money. Every deploy leaves its line on the pinned "Morning report" issue and on the cards it carried.
+The architect merges after its own review (skill `review-merge`) when CI is green and the close-out is complete: into the merge queue where there is one, otherwise by a squash merge on a head containing current main. It deploys on a **release train** (skill `release-train`; windows TRAIN_WINDOWS), one release per window carrying every merge since the last, with the quick checks and the carried cards' production acceptance checks after; out of window only for a Bug the founder marked Urgent. **Founder-gated releases** are asked first as pending decisions: the project's FOUNDER_GATED_LIST, always including a price or plan change, a mail to customers, customer-facing legal or promising text, and migrations on tables that hold money. Every deploy leaves its line on the pinned "Morning report" issue and on the cards it carried.
 
 **Development mirrors production.** After every train the development environment is brought to the same release, and its reference data (catalogs, settings, flags, the permission lists of its keys) is synced from production's. Never customer data, personal data or production secrets. A check that ran on development says what development lacks compared with production, so nobody reads it as more than it tested.
 
@@ -74,7 +75,7 @@ The architect merges after its own review (skill `review-merge`) when CI is gree
 
 ## Measures
 
-Kept in the morning report and read at the retro: estimate against actual; pull requests sent back at review; refusals; Coders stuck twice; the same failure seen on more than one card; decisions reversed; model cost per card. A measure that does not fall after a rule was added says the rule is not working.
+Kept in the morning report and read at the retro: escapes (Bugs traced to a card that passed review); estimate against actual; pull requests sent back at review; refusals; Coders stuck twice; the same failure seen on more than one card; decisions reversed; model cost per card. A measure that does not fall after a rule was added says the rule is not working.
 
 ## Guardrails
 
@@ -96,6 +97,7 @@ A project names its profile in `CLAUDE.md`.
 |---|---|---|
 | Design package, decisions with reasons, pending decisions in four parts | Yes | Yes (a section may say "not now, because") |
 | Briefs, close-outs with "Learned", review before merge | Yes | Yes |
+| Acceptance checks written by the architect and run by it, before merge and after deploy | Yes | Yes |
 | Memory and `FOR_NOW.md` | Yes | Yes |
 | Agent identities, the Coder guard, no production keys for Coders | Yes | Yes |
 | Heartbeat | Hourly | Two or three times a day |

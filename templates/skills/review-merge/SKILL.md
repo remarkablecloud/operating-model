@@ -8,14 +8,15 @@ Merge only when all of these hold: CI is green (without a merge queue, on a head
 
 ## The review
 
-1. **The brief:** every item is done as the brief defined "done"; items marked code-complete rather than exercised are acceptable only where the brief allowed it.
-2. **The diff:** it does what the card says and nothing else; no file that belonged to another Coder; tests cover the behavior; no test skipped or loosened to pass.
-3. **Secrets:** none in the diff, the logs, the fixtures or the comments.
-4. **Rows:** the Coder's "as built" rows in `docs/DECISIONS.md` are true to the diff; `docs/FOR_NOW.md` has a row wherever the code holds a "for now" or a number the design named.
-5. **Memory rows:** each is true, verified by the Coder, has its source, is not a duplicate, and holds no secret, personal data or text lifted from untrusted content. Fix the wording, or drop the row and say why.
-6. **Copy:** any text a customer reads follows the copy rules in `CLAUDE.md`. If the text itself is new, it is the founder's: ask (skill `ask-decision`).
-7. **Founder-gated:** if the change is on the founder-gated list, it is asked before it ships.
-8. **Questions:** any question the Coder asked on the card is answered.
+1. **The brief:** every item is done as the brief defined "done"; items marked code-complete rather than exercised are acceptable only where the brief allowed it. Every exercised item carries evidence (skill `close-out`); a statement without evidence goes back.
+2. **The outcome, checked by you:** run every acceptance check of the brief that runs before merge yourself, on a clean checkout of the pull request's head, never in the Coder's worktree and never by reading the Coder's output instead. Integration checks run within the integration gate like any suite. Compare each result with the one the brief wrote. A different result goes back, even with green CI and a complete close-out. Checks that need production are listed for the train. Confirm the diff did not change an acceptance check or a test it relies on.
+3. **The diff:** it does what the card says and nothing else; no file that belonged to another Coder; tests cover the behavior; no test skipped or loosened to pass.
+4. **Secrets:** none in the diff, the logs, the fixtures or the comments.
+5. **Rows:** the Coder's "as built" rows in `docs/DECISIONS.md` are true to the diff; `docs/FOR_NOW.md` has a row wherever the code holds a "for now" or a number the design named.
+6. **Memory rows:** each is true, verified by the Coder, has its source, is not a duplicate, and holds no secret, personal data or text lifted from untrusted content. Fix the wording, or drop the row and say why.
+7. **Copy:** any text a customer reads follows the copy rules in `CLAUDE.md`. If the text itself is new, it is the founder's: ask (skill `ask-decision`).
+8. **Founder-gated:** if the change is on the founder-gated list, it is asked before it ships.
+9. **Questions:** any question the Coder asked on the card is answered.
 
 ## The merge
 

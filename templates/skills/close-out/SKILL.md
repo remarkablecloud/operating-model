@@ -12,15 +12,16 @@ Nothing you started is still running. A background suite, build or deploy that h
 
 ## The shape
 
-1. **Items:** each item of the brief as *exercised* (you ran it and saw it work, say how) or *code-complete* (written, not run, say why).
-2. **Hours:** estimate against actual, in session hours.
-3. **Tests:** each suite by exit code, with the names of failing tests. Never the tail of a log.
-4. **Lint:** clean, or what is left.
-5. **Rows:** the "as built" rows you committed in `docs/DECISIONS.md` and `docs/FOR_NOW.md`.
-6. **The founder's steps:** anything only a person can do before this ships (a key, an account, a setting), with the exact steps.
-7. **Open items:** what is left, each as a proposed new card (title and one line).
-8. **Model cost** of the session, when readable.
-9. **Learned:** what failed, surprised you, or was corrected, that the next Coder should know. "Nothing" is a valid answer; a guess is not.
+1. **Items:** each item of the brief as *exercised* or *code-complete* (written, not run, say why). An exercised item carries its evidence: the exact command and the lines of output that show the result, with the exit code; or the request and the response; or the path of a screenshot. Something the architect can run again or look at. "I ran it and it worked" is a statement, not evidence.
+2. **Acceptance checks:** each check of the brief, run as the brief wrote it, with its result. A check you could not run says why.
+3. **Hours:** estimate against actual, in session hours.
+4. **Tests:** each suite by exit code, with the names of failing tests. Never the tail of a log.
+5. **Lint:** clean, or what is left.
+6. **Rows:** the "as built" rows you committed in `docs/DECISIONS.md` and `docs/FOR_NOW.md`.
+7. **The founder's steps:** anything only a person can do before this ships (a key, an account, a setting), with the exact steps.
+8. **Open items:** what is left, each as a proposed new card (title and one line).
+9. **Model cost** of the session, when readable.
+10. **Learned:** what failed, surprised you, or was corrected, that the next Coder should know. "Nothing" is a valid answer; a guess is not.
 
 ## Turning "Learned" into memory
 

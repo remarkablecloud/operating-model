@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0
+
+The outcome is checked by someone who did not build it. Suggested by a reader of the public template.
+
+- Acceptance checks: the architect writes one per item in the brief, before any code, saying where it runs; the Coder makes it pass and never changes it (`write-brief`, `CLAUDE.md`).
+- Evidence: an exercised item in the close-out and the pull request carries the command and output, the request and response, or a screenshot; a statement alone goes back (`close-out`, `review-merge`, the pull request template).
+- The architect runs the acceptance checks itself on a clean checkout of the pull request before merging, never in the Coder's worktree (`review-merge`).
+- Production: the carried cards' acceptance checks join the quick checks after each train; a failure rolls back and opens an Urgent Bug linked to the card (`release-train`).
+- Escapes: Bugs traced to a card that passed review are a measure, have a "Shipped by" field on the Bug form, and every one is looked at in the retro (`weekly-retro`, `morning-report`).
+- The design package asks how each feature's acceptance will be checked.
+
+Upgrading: briefs written before 1.2.0 have no acceptance checks; add them when a draft brief is next filled, not to cards already in progress.
+
 ## 1.1.0
 
 From the first project that adopted 1.0.0.
