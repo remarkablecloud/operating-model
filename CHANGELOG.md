@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.0
+
+The founder's profile travels between projects. From the second project, which started without the first project's months of corrections.
+
+- `templates/FOUNDER.md`: how the founder works with an architect (decisions, candor, his time, spend, safety, how work is run), in his own words; kept in the project's private repository and read at every session's start (`KICKOFF.md`, `README.md`).
+
+Upgrading: copy the founder's filled profile from another of his private repositories into `docs/FOUNDER.md`, or fill the template with him.
+
 ## 1.2.0
 
 The outcome is checked by someone who did not build it. Suggested by a reader of the public template.
