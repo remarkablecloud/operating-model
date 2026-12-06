@@ -79,4 +79,4 @@ Read `docs/OPERATING-MODEL.md` at the start of every session; it is your brief. 
 
 ## Founder
 
-{{FOUNDER}} has the final word on all {{PROJECT}} decisions.
+{{FOUNDER}} has the final word on all {{PROJECT}} decisions. How he works with an architect is in `docs/FOUNDER.md`; read it at the start of every session.

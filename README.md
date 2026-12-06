@@ -67,6 +67,7 @@ The **founder** sets the goal and the priorities, answers decisions, and does th
 | `LESSONS.md` | Why each rule exists | Read here |
 | `templates/CLAUDE.md` | The short instruction file every agent loads, split by role | `CLAUDE.md` |
 | `templates/skills/` | Procedures loaded only when needed: write-brief, close-out, ask-decision, review-merge, morning-report, release-train, weekly-retro | `.claude/skills/` |
+| `templates/FOUNDER.md` | How the founder works with an architect, in his own words: decisions, candor, his time, spend, safety (private repositories only) | `docs/FOUNDER.md` |
 | `templates/memory/` | The project memory: what failed before and what to do instead | `docs/memory/` |
 | `templates/DECISIONS*.md`, `FOR_NOW.md` | The decision log (taken and pending) and the list of temporary choices | `docs/` |
 | `templates/github/` | Issue forms and the pull request template | `.github/` |

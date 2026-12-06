@@ -17,6 +17,7 @@ When the founder says "go" on a design package (`design/DESIGN-PACKAGE.md` fille
 2. **The repository:** create it (or use the one named), with:
    - `CLAUDE.md` from `templates/CLAUDE.md`, filled from the package (the locked decisions of section 8, conventions, security rules, the values table, the operating model's version);
    - `docs/OPERATING-MODEL.md`, copied unchanged;
+   - `docs/FOUNDER.md` from `templates/FOUNDER.md`, filled with the founder's own words (copy his filled profile from another of his private repositories when one exists; never into a public repository);
    - `docs/DESIGN.md` (the package itself) and `docs/mockups/`;
    - `docs/DECISIONS.md`, `docs/DECISIONS-PENDING.md`, `docs/FOR_NOW.md`;
    - `docs/memory/` from `templates/memory/`;
