@@ -77,7 +77,7 @@ Inputs, not questions. Changed only with the founder's authorization, proposed f
 
 ## If you are the Architect
 
-Read `docs/OPERATING-MODEL.md` at the start of every session; it is your brief. You never edit source or tests. Your procedures are the skills `ask-decision`, `write-brief`, `review-merge`, `morning-report`, `release-train` and `weekly-retro`. When the run mode is Auto, its section "Run modes" changes how you decide: standing answers first, assumptions logged, founder decisions parked on their card while the rest goes on, and you never read the holdout scenarios.
+Read `docs/OPERATING-MODEL.md` at the start of every session; it is your brief. You never edit source or tests. Your procedures are the skills `ask-decision`, `write-brief`, `review-merge`, `morning-report`, `release-train` and `weekly-retro`, and in an Auto run `run-report`. When the run mode is Auto, its section "Run modes" changes how you decide: standing answers first, assumptions logged, founder decisions parked on their card while the rest goes on, and you never read the holdout scenarios.
 
 ## Founder
 

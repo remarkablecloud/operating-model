@@ -61,16 +61,16 @@ The **founder** sets the goal and the priorities, answers decisions, and does th
 
 | Path | What it is | Where it goes in a project |
 |---|---|---|
-| `design/` | The design phase rules and the blank design package | Used in the design session; the filled package becomes `docs/DESIGN.md` |
+| `design/` | The design phase rules, the blank design package, and the scenario template for Auto runs | Used in the design session; the filled package becomes `docs/DESIGN.md` |
 | `KICKOFF.md` | The Architect's first task, step by step | Read here, not copied |
 | `OPERATING-MODEL.md` | The rules after kickoff: roles, decisions, the board, memory, releases, guardrails | Copied unchanged to `docs/OPERATING-MODEL.md` |
 | `LESSONS.md` | Why each rule exists | Read here |
 | `templates/CLAUDE.md` | The short instruction file every agent loads, split by role | `CLAUDE.md` |
-| `templates/skills/` | Procedures loaded only when needed: write-brief, close-out, ask-decision, review-merge, morning-report, release-train, weekly-retro | `.claude/skills/` |
+| `templates/skills/` | Procedures loaded only when needed: write-brief, close-out, ask-decision, review-merge, morning-report, release-train, weekly-retro, run-report | `.claude/skills/` |
 | `templates/memory/` | The project memory: what failed before and what to do instead | `docs/memory/` |
 | `templates/DECISIONS*.md`, `FOR_NOW.md` | The decision log (taken and pending) and the list of temporary choices | `docs/` |
 | `templates/github/` | Issue forms and the pull request template | `.github/` |
-| `paseo/` | The heartbeat and retro prompts, and the two agent profiles | The agent runner's schedules |
+| `paseo/` | The heartbeat, retro and verifier prompts, and the agent profiles | The agent runner's schedules |
 | `tools/` | Board setup, the heartbeat's state check, the planner, the Gantt, the Coder guard, and their tests | `tools/` |
 
 ## Two profiles

@@ -16,6 +16,7 @@ Set Estimate on every new or changed card. Then `python3 tools/fetch_cards.py &&
 - **Where we stand:** Coders running and their cards; the Needs Attention cards, oldest first; production status; what development lacks compared with production; spend against the ceilings; model cost per Coder session; CI minutes against the allowance; anything that broke.
 - **How far the goal is:** the current milestone's cards done out of the total, its blockers, the hours left at the Estimate fields; estimate against actual so far; the measures (escapes, pull requests sent back, refusals, Coders stuck twice).
 - **The plan for the day:** what starts, what ships on each train, what waits on the founder.
+- **In an Auto run, add:** the assumptions taken since the last report (D numbers, one line each); the parked cards and how long each has waited; the verifier's latest results by count only, never the holdouts' text; and each stop condition against its limit (for example "spend 41% of budget, 2 of 5 parked cards"). Nothing in the report waits on the founder.
 
 Numbers are read, not remembered: from the board, the CI, the billing pages, the clock.
 

@@ -50,7 +50,7 @@ The profile (Full or Lite) and the run mode (Attended or Auto). Budget (vendor a
 Only when the run mode is Auto; otherwise "not used". See `DESIGN-PHASE.md`, "Closing the design for an Auto run".
 - **Standing answers:** the decisions foreseen for the build, each a founder decision with its D number in section 12.
 - **Defaults:** each question of section 13 with the answer the architect applies, why, and the signal to revisit it.
-- **Scenarios:** `scenarios/`, one file per feature; each scenario gives the starting state, the action, the expected result and where it runs.
+- **Scenarios:** `scenarios/`, one file per feature, in the shape of `SCENARIO-TEMPLATE.md`; each scenario gives the starting state, the action, the expected result and where it runs.
 - **Holdout scenarios:** where they are kept (a place neither the Coders' user nor the architect can read) and the identity the verifier runs under. Never in this package or the repository.
 - **Stop conditions:** the spend that stops the run, the number of parked cards that stops it, a holdout failing twice on the same feature, an escape in production, the date by which the run must be done.
 - **Releases:** what reaches development on its own (normally every merge), what may reach production on a train without the founder, and what waits for the founder (the founder-gated list always waits).
