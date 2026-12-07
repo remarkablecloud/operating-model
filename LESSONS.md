@@ -49,6 +49,15 @@ Every rule in `OPERATING-MODEL.md` came from something that went wrong, or nearl
 
 - **There is a mode between running and stopped.** A full pause was the only brake. "Finish what is running, report, and wait" turned out to be what the founder wanted most of the time, so it became the `hold` label.
 
+## Auto runs
+
+Added in 1.3.0, before an Auto run of our own. The reasons below are the ones we expect from what attended runs taught us; the first Auto runs will confirm them or replace them with real ones.
+
+- **An unattended run needs its questions answered before it starts.** In attended runs most of the founder's time during the build went into decisions, and cards waited for each one. An Auto run moves that work into the design session, where an answer costs a sentence. The pre-flight exists because the questions an architect asks at kickoff are the ones a design most often misses.
+- **One question parks one card, not the run.** Stopping the whole board for one founder decision would make an Auto run as slow as the founder's inbox. Parking keeps the rest moving, and the stop conditions catch the day too much is parked.
+- **A check nobody on the build has seen.** Since 1.2.0 the architect writes the checks and the Coder cannot change them, but both still read the same brief, so a wrong reading of the design can pass both. Holdout scenarios, run by a verifier that saw neither the brief nor the code, are the one check that does not share their reading.
+- **Every assumption is a miss of the design.** Counting them run by run is how the design phase gets better; a count that does not fall says the checklist is not learning.
+
 ## Learning
 
 - **Project knowledge does not live in one agent's private memory.** The architect's own memory had filled with things Coders needed and could not read. Private memory is for an agent's own procedures; the rest goes in `docs/memory/`.

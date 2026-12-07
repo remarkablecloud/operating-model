@@ -80,6 +80,13 @@ The **founder** sets the goal and the priorities, answers decisions, and does th
 
 `OPERATING-MODEL.md`, "Profiles", has the full comparison.
 
+## Two run modes
+
+- **Attended:** the founder is around during the build and answers decisions as they come up.
+- **Auto:** the design studio and the software factory in one run. The founder takes every decision in the design session, writes what success looks like as scenarios the machine can run, hands over a set of hidden scenarios that nobody on the build sees, and says "start". The build then runs on its own: foreseen decisions are answered by standing rules, small unforeseen ones are taken and logged as assumptions, a founder decision parks only its own card, and stop conditions put the run on hold when spend, blocked work or failing checks cross their limits. The founder reads a run report at the end, and every miss becomes a better question for the next design.
+
+`OPERATING-MODEL.md`, "Run modes", has the rules; `design/DESIGN-PHASE.md`, "Closing the design for an Auto run", has what the design must hold first.
+
 ## What you need
 
 - Claude with an agent runner that offers named profiles, worktrees and scheduled prompts. The examples use [Paseo](https://paseo.sh) with Claude Code; the rules do not depend on it.
@@ -88,7 +95,7 @@ The **founder** sets the goal and the priorities, answers decisions, and does th
 
 ## Where it stands
 
-Version 1.2.0. The rules and templates come from daily use on our own products. The planner, the Gantt and the Coder guard are covered by the tests in `tools/tests/`. The tools that talk to GitHub (`board-setup.sh`, `tick-state.sh`, `status.sh`, `fetch_cards.py`) have been rewritten to be project-neutral and should be watched on a first run. `tools/README.md` says exactly what is tested.
+Version 1.3.0. The Auto run mode is new in 1.3.0 and has not yet completed a run of our own; treat its first use as a trial. The rules and templates come from daily use on our own products. The planner, the Gantt and the Coder guard are covered by the tests in `tools/tests/`. The tools that talk to GitHub (`board-setup.sh`, `tick-state.sh`, `status.sh`, `fetch_cards.py`) have been rewritten to be project-neutral and should be watched on a first run. `tools/README.md` says exactly what is tested.
 
 ## Versions and upgrades
 
