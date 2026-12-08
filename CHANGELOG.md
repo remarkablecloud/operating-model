@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.3.0
+
+The Auto run mode: design and decide everything first, say "start", and let the build run unattended to a run report.
+
+- Run modes, Attended (as before) and Auto, independent of the Full and Lite profiles (`OPERATING-MODEL.md`, "Run modes"; `CLAUDE.md` values).
+- The design phase closes the design for an Auto run: every open question answered or given a default, standing answers for foreseeable decisions, success written as runnable scenarios, holdout scenarios kept outside the repository, the run's envelope, and a pre-flight that reads the package as the architect will (`DESIGN-PHASE.md`; `DESIGN-PACKAGE.md`, new section 15).
+- A readiness gate before kickoff refuses to start an Auto run with anything missing, and sends the list back to the design session (`KICKOFF.md`).
+- During the run: standing answers first, assumptions logged and counted, founder decisions park their card and not the run, a verifier runs the holdouts on development after each milestone, stop conditions set `hold` by themselves (`OPERATING-MODEL.md`; the heartbeat).
+- At the end: a run report, and a design retro that turns every assumption, parked decision and failed holdout into a proposed standing answer, checklist question or scenario. Misses per run join the measures.
+- New files: `design/SCENARIO-TEMPLATE.md` (scenarios and holdouts, with an example), `paseo/verifier-prompt.txt` (the verifier's run), `templates/skills/run-report/` (the run report and the design retro). The Verifier profile runs as its own Unix user, and the holdouts sit in a directory only that user can read (`paseo/README.md`).
+- Skills: `ask-decision` checks standing answers first and parks instead of stopping; `write-brief` draws every check from a scenario ID; `morning-report` adds assumptions, parked cards, verifier counts and stop conditions; `weekly-retro` turns a repeated assumption into a standing answer.
+- Not yet: `tools/tick-state.sh` does not report the stop conditions; the architect reads them from `docs/DESIGN.md`.
+
+Upgrading: nothing changes for a project that stays Attended. To run one Auto, add "Run mode", HOLDOUT_LOCATION and VERIFIER_IDENTITY to its `CLAUDE.md`, fill section 15 of its design, and pass the readiness gate.
+
 ## 1.2.0
 
 The outcome is checked by someone who did not build it. Suggested by a reader of the public template.

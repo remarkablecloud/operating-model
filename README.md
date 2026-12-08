@@ -61,16 +61,16 @@ The **founder** sets the goal and the priorities, answers decisions, and does th
 
 | Path | What it is | Where it goes in a project |
 |---|---|---|
-| `design/` | The design phase rules and the blank design package | Used in the design session; the filled package becomes `docs/DESIGN.md` |
+| `design/` | The design phase rules, the blank design package, and the scenario template for Auto runs | Used in the design session; the filled package becomes `docs/DESIGN.md` |
 | `KICKOFF.md` | The Architect's first task, step by step | Read here, not copied |
 | `OPERATING-MODEL.md` | The rules after kickoff: roles, decisions, the board, memory, releases, guardrails | Copied unchanged to `docs/OPERATING-MODEL.md` |
 | `LESSONS.md` | Why each rule exists | Read here |
 | `templates/CLAUDE.md` | The short instruction file every agent loads, split by role | `CLAUDE.md` |
-| `templates/skills/` | Procedures loaded only when needed: write-brief, close-out, ask-decision, review-merge, morning-report, release-train, weekly-retro | `.claude/skills/` |
+| `templates/skills/` | Procedures loaded only when needed: write-brief, close-out, ask-decision, review-merge, morning-report, release-train, weekly-retro, run-report | `.claude/skills/` |
 | `templates/memory/` | The project memory: what failed before and what to do instead | `docs/memory/` |
 | `templates/DECISIONS*.md`, `FOR_NOW.md` | The decision log (taken and pending) and the list of temporary choices | `docs/` |
 | `templates/github/` | Issue forms and the pull request template | `.github/` |
-| `paseo/` | The heartbeat and retro prompts, and the two agent profiles | The agent runner's schedules |
+| `paseo/` | The heartbeat, retro and verifier prompts, and the agent profiles | The agent runner's schedules |
 | `tools/` | Board setup, the heartbeat's state check, the planner, the Gantt, the Coder guard, and their tests | `tools/` |
 
 ## Two profiles
@@ -80,6 +80,13 @@ The **founder** sets the goal and the priorities, answers decisions, and does th
 
 `OPERATING-MODEL.md`, "Profiles", has the full comparison.
 
+## Two run modes
+
+- **Attended:** the founder is around during the build and answers decisions as they come up.
+- **Auto:** the design studio and the software factory in one run. The founder takes every decision in the design session, writes what success looks like as scenarios the machine can run, hands over a set of hidden scenarios that nobody on the build sees, and says "start". The build then runs on its own: foreseen decisions are answered by standing rules, small unforeseen ones are taken and logged as assumptions, a founder decision parks only its own card, and stop conditions put the run on hold when spend, blocked work or failing checks cross their limits. The founder reads a run report at the end, and every miss becomes a better question for the next design.
+
+`OPERATING-MODEL.md`, "Run modes", has the rules; `design/DESIGN-PHASE.md`, "Closing the design for an Auto run", has what the design must hold first.
+
 ## What you need
 
 - Claude with an agent runner that offers named profiles, worktrees and scheduled prompts. The examples use [Paseo](https://paseo.sh) with Claude Code; the rules do not depend on it.
@@ -88,7 +95,7 @@ The **founder** sets the goal and the priorities, answers decisions, and does th
 
 ## Where it stands
 
-Version 1.2.0. The rules and templates come from daily use on our own products. The planner, the Gantt and the Coder guard are covered by the tests in `tools/tests/`. The tools that talk to GitHub (`board-setup.sh`, `tick-state.sh`, `status.sh`, `fetch_cards.py`) have been rewritten to be project-neutral and should be watched on a first run. `tools/README.md` says exactly what is tested.
+Version 1.3.0. The Auto run mode is new in 1.3.0 and has not yet completed a run of our own; treat its first use as a trial. The rules and templates come from daily use on our own products. The planner, the Gantt and the Coder guard are covered by the tests in `tools/tests/`. The tools that talk to GitHub (`board-setup.sh`, `tick-state.sh`, `status.sh`, `fetch_cards.py`) have been rewritten to be project-neutral and should be watched on a first run. `tools/README.md` says exactly what is tested.
 
 ## Versions and upgrades
 

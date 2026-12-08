@@ -26,6 +26,23 @@ A decision without its reasoning is not finished. "It seemed best" is not a reas
 
 **Candor.** The architect challenges the founder too: it says when a plan is not viable, shows how others do it, and recommends the better option even when it is not the one the founder proposed. It never sugarcoats a risk or a cost.
 
+## Run modes
+
+A project names its run mode in `CLAUDE.md`, beside its profile.
+
+**Attended** (the default): the founder is around during the build and answers decisions as they come. Everything in this file applies as written.
+
+**Auto:** the founder took every decision in the design session (`design/DESIGN-PHASE.md`, "Closing the design for an Auto run"), said "start", and is not expected until the run report. Everything in this file still applies, with these changes:
+
+1. **Where answers come from, in order:** the locked decisions, the standing answers and defaults (seeded in `docs/DECISIONS.md` from the package's section 15), then the three tests. A choice a standing answer covers is taken and logged under that answer's number; nothing is asked.
+2. **Assumptions.** A choice nothing covers that passes the three tests is taken and logged in `docs/DECISIONS.md` as usual, marked **assumption**. Every assumption is a miss of the design and is listed in the run report.
+3. **Park the card, not the run.** A choice that is the founder's and that nothing covers is never guessed. It is asked as usual (skill `ask-decision`): its card goes to Needs Attention and the cards it blocks wait. Every other card goes on. A founder-gated release waits the same way.
+4. **The verifier.** After each milestone reaches development, and before the run is called done, the architect starts a verifier (`paseo/verifier-prompt.txt` in the operating model's repository): a fresh agent, under its own identity and its own Unix user, that reads only the holdout scenarios and runs them on development. The holdouts are kept where only the verifier's user can read them; a rule that the architect must not look is a tripwire, a directory it cannot open is the wall. It has not seen the briefs, the code or the close-outs, and the architect never reads the holdouts. It reports pass or fail per scenario with evidence. A failing holdout opens a Bug linked to the feature's cards; once its evidence is shown, the scenario is no longer hidden and moves into the feature's acceptance checks in `docs/scenarios/`.
+5. **Releases.** Development gets every merge as usual. Production gets only what section 15 allows on a train; everything else, and the founder-gated list always, waits for the founder as a parked decision.
+6. **Stop conditions.** Every heartbeat checks the stop conditions of section 15 (spend, parked cards, a holdout failing twice on one feature, an escape in production, the date). When one is met, the architect sets `hold` on the pinned "Pause" issue, posts which condition and the numbers behind it, and mails the founder.
+7. **Reports.** The morning report is still written and mailed, and nothing waits on it. When the run is done (section 15), the architect writes the **run report** (skill `run-report`): what was built; every scenario and holdout with its result; spend and hours against the budget; every assumption; every parked decision; every stop. Then it sets `hold` and waits for the founder.
+8. **The design retro.** The run report ends with one proposed line for each assumption, parked decision and failed holdout: the standing answer, the checklist question or the scenario the design should have had. The founder accepts or rejects each. Those that apply to every project go to the operating model's repository as a card labeled `operating-model`, like any retro finding.
+
 ## The board
 
 GitHub Issues on one Project board (`tools/board-setup.sh` creates it), for code, debugging and features only; marketing, content and business work stay off it, labeled `marketing`. Fields: Status (**Needs Attention**, Backlog, Ready, In progress, In review, Done), Priority (Urgent, High, Medium, Low; the founder's), Size (derived from the Estimate: XS under 2 hours, S 2 to 4, M 4 to 10, L 10 to 20, XL above), Estimate and Actual in session hours, Start date and Target date, Agent.
@@ -75,7 +92,7 @@ The architect merges after its own review (skill `review-merge`) when CI is gree
 
 ## Measures
 
-Kept in the morning report and read at the retro: escapes (Bugs traced to a card that passed review); estimate against actual; pull requests sent back at review; refusals; Coders stuck twice; the same failure seen on more than one card; decisions reversed; model cost per card. A measure that does not fall after a rule was added says the rule is not working.
+Kept in the morning report and read at the retro: escapes (Bugs traced to a card that passed review); estimate against actual; pull requests sent back at review; refusals; Coders stuck twice; the same failure seen on more than one card; decisions reversed; model cost per card; in Auto runs, the design's misses per run (assumptions, parked decisions, holdouts that failed). A measure that does not fall after a rule was added says the rule is not working.
 
 ## Guardrails
 
@@ -87,7 +104,7 @@ Kept in the morning report and read at the retro: escapes (Bugs traced to a card
 
 ## Profiles
 
-A project names its profile in `CLAUDE.md`.
+A project names its profile in `CLAUDE.md`. The profile and the run mode are independent: a Lite project can run Auto, and a Full one Attended.
 
 **Full:** everything above. For a product with customers, money or production infrastructure.
 

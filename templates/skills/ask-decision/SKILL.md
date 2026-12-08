@@ -8,6 +8,10 @@ description: Architect only. Use when a choice belongs to the founder (it fails 
 
 Decide alone only if the choice passes all three tests: (1) aligned with the project's goal, (2) easily reversible, (3) no cost in money, reputation or harm. The founder keeps: scope and new designs; anything billed; anything customers read; vendors; production data by hand; security boundaries and secrets; spend above the ceilings; the locked decisions. In doubt, it is the founder's.
 
+## In an Auto run
+
+Before asking anything, look in `docs/DECISIONS.md` for a standing answer or a default that covers the choice. If one does, take it and log it under that answer's number; nothing is asked. If none does and the choice passes the three tests, take it and record it as below, marked **assumption**. Only a choice that is the founder's and that nothing covers is asked, as below, and it parks only its own card and the cards it blocks: step 5 is the rule, the rest of the board goes on. Never guess a founder's choice to keep the run moving.
+
 ## Recording my own decision
 
 In `docs/DECISIONS.md`, next D number: who (Architect), the options weighed (at least two), the facts that decided it (measured, read with source and date, or marked assumed), why this option, the signal that would make it wrong, and the three tests named one by one. Add a line to the next morning report so the founder can reverse it with a word.

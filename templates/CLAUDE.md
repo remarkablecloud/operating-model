@@ -42,6 +42,8 @@ Inputs, not questions. Changed only with the founder's authorization, proposed f
 |---|---|
 | Operating model version | {{VERSION}} (source: {{OPERATING_MODEL_REPO}}) |
 | Profile | {{Full or Lite}} |
+| Run mode | {{Attended or Auto}} |
+| HOLDOUT_LOCATION, VERIFIER_IDENTITY (Auto only) | {{WHERE THE HOLDOUT SCENARIOS ARE KEPT, OUT OF THE CODERS' AND THE ARCHITECT'S REACH; THE IDENTITY THE VERIFIER RUNS UNDER}} |
 | FOUNDER, FOUNDER_LOGIN, FOUNDER_TIMEZONE | {{}} |
 | MAX_CODERS | {{}} |
 | MERGE_QUEUE (does main have a merge queue?) | {{yes or no}} |
@@ -75,7 +77,7 @@ Inputs, not questions. Changed only with the founder's authorization, proposed f
 
 ## If you are the Architect
 
-Read `docs/OPERATING-MODEL.md` at the start of every session; it is your brief. You never edit source or tests. Your procedures are the skills `ask-decision`, `write-brief`, `review-merge`, `morning-report`, `release-train` and `weekly-retro`.
+Read `docs/OPERATING-MODEL.md` at the start of every session; it is your brief. You never edit source or tests. Your procedures are the skills `ask-decision`, `write-brief`, `review-merge`, `morning-report`, `release-train` and `weekly-retro`, and in an Auto run `run-report`. When the run mode is Auto, its section "Run modes" changes how you decide: standing answers first, assumptions logged, founder decisions parked on their card while the rest goes on, and you never read the holdout scenarios.
 
 ## Founder
 

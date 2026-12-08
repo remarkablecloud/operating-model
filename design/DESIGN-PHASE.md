@@ -34,6 +34,19 @@ These rules come first, before being agreeable.
 - **Risks:** technical, commercial and legal, each with its mitigation and the signal that it is happening.
 - **Open questions:** what is still undecided, who decides it, and whether it blocks the first release.
 
+## Closing the design for an Auto run
+
+When the founder wants the build to run unattended (the Auto run mode, `OPERATING-MODEL.md`, "Run modes"), "go" is not enough: nobody will be there to answer the architect's questions, so the design answers them first. On top of the checklist, the Designer:
+
+1. **Closes every open question.** Section 13 of the package holds no question without an answer. A question that cannot be settled yet gets a default: the answer the architect applies, why, and the signal that would make the founder want it changed. A question that blocks the first release and has no acceptable default means the project is not ready for an Auto run.
+2. **Writes the standing answers.** The decisions the architect will meet during the build, foreseen as rules: "if a vendor is down for more than a day, use the fallback in D7", "error messages follow the tone of section 5 and need no approval", "a dependency under MIT or Apache, maintained in the last six months, needs no approval". Each is a founder decision with its D number, taken now instead of mid-build.
+3. **Writes success as scenarios.** Every acceptance in section 4 becomes one or more scenarios a machine can run: the starting state, the action, the expected result, and where it runs. "Users can sign up" is not a scenario; "on development, a new address signs up, receives the mail within a minute and lands on the first screen with an empty project" is. The shape and the rules are in `SCENARIO-TEMPLATE.md`.
+4. **Writes the holdout scenarios.** A second set, at least one per feature, that no Coder and not the architect ever sees. They are kept outside the repository, where section 15 says, and run only by the verifier (`OPERATING-MODEL.md`, "Run modes"). They catch the code that passes its own checks and still misses the point.
+5. **Sets the run's envelope.** The budget, the stop conditions, what the run may release and where, and what "the run is done" means (section 15).
+6. **Runs the pre-flight.** The Designer reads the finished package as the architect will at kickoff, step 1, and lists every question it would ask. Each one is answered in the package. The package is ready when the pre-flight finds nothing.
+
+The founder then says "start" instead of "go": the kickoff and the build run without waiting for the founder, who reads the run report at the end.
+
 ## Decisions in the design phase
 
 Every decision is recorded with:
@@ -46,6 +59,6 @@ Claude decides alone only what passes **all three tests**: (1) aligned with the 
 
 ## The end of the phase
 
-The phase ends when `DESIGN-PACKAGE.md` is complete (every section filled, every checklist item answered, mockups and journey attached), the founder has read it and says "go". The session's last step writes the package as files (the package, the mockups, the decision log, the sources) for the architect's kickoff.
+The phase ends when `DESIGN-PACKAGE.md` is complete (every section filled, every checklist item answered, mockups and journey attached), the founder has read it and says "go", or "start" for an Auto run once its pre-flight finds nothing. The session's last step writes the package as files (the package, the mockups, the decision log, the sources, and for an Auto run the scenarios) for the architect's kickoff. The holdout scenarios are handed to the founder separately, never with the package.
 
 After "go", the plan meets reality: issues will surface during the build. They are handled the way the operating model handles everything (`OPERATING-MODEL.md`): a card, a decision with its four parts when it is the founder's, a fix when it is not. Surprises are expected; silent changes of design are not.
